@@ -1,1 +1,1 @@
-<meta http-equiv="refresh" content="0; url=http://repo.github.io/folder/index.html" />
+<meta http-equiv="refresh" content="0; url=https://github.com/iwbnwif/wxFreeChart/tree/master/doc/html/index.html" />
