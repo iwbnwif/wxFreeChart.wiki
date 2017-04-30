@@ -1,1 +1,1 @@
-[Documentation](https://github.com/iwbnwif/wxFreeChart/tree/master/doc/html/index.html)
+[Documentation](https://iwbnwif.github.io/freechart_docs/html/index.html)
