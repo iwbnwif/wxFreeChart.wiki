@@ -56,7 +56,7 @@ To allow fully abstracted access to differently dimensioned data points, the fol
 # Dimensioned Data Sets
 The abstraction by wxAny allows an abstract DataSet class to be fully implemented. For example, a 2-dimensional BiDataPoint could be accessed by the following:
 
-`    double temperature = dataset.GetSeries(0).GetPoint(15).GetDimensionValue(0);`
+`    double temperature = dataset.GetSeries(0).GetPoint(15).GetDimensionValue(0).As<double>();`
 
 However, for readability the following derivative data sets have been implemented:
 1. UniDataSet.
@@ -67,7 +67,7 @@ This allows run time checking when storing data points in series, series in sets
 
 With a dimensioned data set, the above snippet can be re-written much more clearly as:
 
-`    double temperature = dataset.GetYValue(0, 15);`
+`    double temperature = dataset.GetYValue(0, 15).As<double>();`
 
 Assuming dataset is of type `BiDataSet` this time.
 
