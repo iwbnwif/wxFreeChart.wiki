@@ -45,4 +45,30 @@ The upshot is that we have identified 3 types of data point:
 
 Mostly, wxFreeChart uses unary and binary data points, but has also made n-ary data points available if needed.
 
+As mentioned above, a data series is a container for data points. By using wxAny, a single DataSeries class can be used to store unary, binary or n-ary data points. 
 
+These could be stored randomly, with a mix of types in a single series, however for plotting it makes sense that all points in a series have the same number of dimensions. Furthermore, because (by our definition) data sets are sets of data that can be plotted against a common set of axis, all series in a data set must contain points with the same number of dimensions.
+
+To allow fully abstracted access to differently dimensioned data points, the following pure virtual methods are defined in the `DataPoint` base class:
+`    const wxAny& GetDimensionValue(size_t dimension);`
+`    const size_t GetDimensionCount();`
+
+# Dimensioned Data Sets
+The abstraction by wxAny allows an abstract DataSet class to be fully implemented. For example, a 2-dimensional BiDataPoint could be accessed by the following:
+
+`    double temperature = dataset.GetSeries(0).GetPoint(15).GetDimensionValue(0);`
+
+However, for readability the following derivative data sets have been implemented:
+1. UniDataSet.
+2. BiDataSet.
+3. NaryDataSet.
+
+This allows run time checking when storing data points in series, series in sets, assigning axis to data sets, assigning data sets to plots etc.
+
+With a dimensioned data set, the above snippet can be re-written much more clearly as:
+
+`    double temperature = dataset.GetYValue(0, 15);`
+
+Assuming dataset is of type `BiDataSet` this time.
+
+Therefore, dimensioned data sets are essentially thin convenience wrappers around the underlying, abstractly dimensioned `DataSet` base class.
