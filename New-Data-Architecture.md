@@ -6,6 +6,8 @@ The original wxFreeChart had a reasonably well structure architecture for storin
 
 The proposal is to keep the same basic architectural concepts but to make some efforts in decoupling the data storage and the view. The immediate advantage is that this allows more flexibility in the way data is visualised.
 
+For example, the same data series could be plotted either as a line plot, a bar plot or a pie plot. This isn't possible at present because line plots only support X-Y data.
+
 # Definitions
 
 **Chart** - The complete presentation of all the data, including plot(s), title(s), caption(s) etc.
@@ -54,7 +56,7 @@ To allow fully abstracted access to differently dimensioned data points, the fol
 `    const size_t GetDimensionCount();`
 
 # Dimensioned Data Sets
-The abstraction by wxAny allows an abstract DataSet class to be fully implemented. For example, a 2-dimensional BiDataPoint could be accessed by the following:
+The abstraction by wxAny allows an otherwise abstract DataSet class to be fully implemented. For example, a 2-dimensional BiDataPoint could be accessed by the following:
 
 `    double temperature = dataset.GetSeries(0).GetPoint(15).GetDimensionValue(0).As<double>();`
 
