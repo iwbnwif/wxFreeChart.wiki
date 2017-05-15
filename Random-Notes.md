@@ -39,6 +39,9 @@ virtual InterpretedTypeTrait GetTrait(const wxAny& data)
         return TypeTraitRatio;
 
     // etc. Traits are: Nominal, Ordinal, Interval, Ratio.
+
+    // Provide a chance to catch errors before they lead to asserts later.
+    return TypeUndefined;
 }
 ```
 
