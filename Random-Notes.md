@@ -32,6 +32,14 @@ virtual wxAny& GetMax(const wxAny& a, const wxAny& b) const
 
     return GetValue(a) > GetValue(b) ? a : b;
 }
+
+virtual InterpretedTypeTrait GetTrait(const wxAny& data)
+{
+    if (data.CheckType<int>())
+        return TypeTraitRatio;
+
+    // etc. Traits are: Nominal, Ordinal, Interval, Ratio.
+}
 ```
 
 
